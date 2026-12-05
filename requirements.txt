@@ -1,0 +1,9 @@
+# Python 3.12 is recommended, matching the manuscript's numerical environment.
+# These are compatibility ranges, not a fully locked environment.
+# See the Supplementary Information for the versions used for paper timings.
+
+numpy>=2.0,<3.0
+scipy>=1.15,<2.0
+mpmath>=1.3,<2.0
+psutil>=6.0,<8.0
+PySide6>=6.7,<7.0
