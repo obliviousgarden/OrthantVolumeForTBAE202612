@@ -46,9 +46,8 @@ The direct dependencies used by the checked code are **NumPy, SciPy, mpmath, psu
 
 A prebuilt Windows version of the Orthant Volume Tool
 is available from the
-[GitHub Releases](https://github.com/obliviousgarden/OrthantVolumeForTBAE202612/releases/latest)
-
-Download the executable package from the release assets.
+Download [OrthantVolumeTool.exe](https://github.com/obliviousgarden/OrthantVolumeForTBAE202612/releases/download/v0.1.0/OrthantVolumeTool.exe)
+for Windows from the GitHub Releases page.
 
 The source-based installation instructions are provided below.
 
