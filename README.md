@@ -42,6 +42,18 @@ On Linux/macOS, activate the environment with `source .venv/bin/activate` instea
 
 The direct dependencies used by the checked code are **NumPy, SciPy, mpmath, psutil**, and **PySide6**. `requirements.txt` provides compatible version ranges; exact versions used for the manuscript's benchmarks are documented in Supplementary Sec. S5. A version-range installation is **not** a substitute for reproducing the originally reported CPU timings on comparable hardware.
 
+## Windows executable
+
+A prebuilt Windows version of the Orthant Volume Tool
+is available from the
+[GitHub Releases](../../releases/latest) page.
+
+Download the executable package from the release assets.
+For ZIP distributions, extract the complete archive before
+launching the application.
+
+The source-based installation instructions are provided below.
+
 ## Quick start: graphical calculator
 
 From the repository root, launch the existing GUI entry point:
