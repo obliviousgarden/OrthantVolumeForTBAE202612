@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite this repository."
+type: software
+title: "OrthantVolumeForTBAE202612"
+authors:
+  - family-names: Wang
+    given-names: Cheng
+repository-code: "https://github.com/obliviousgarden/OrthantVolumeForTBAE202612"
+license: BSD-3-Clause

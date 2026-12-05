@@ -121,4 +121,5 @@ See the manuscript, its Supplementary Information, and the in-file `# Paper:` co
 
 Citation metadata is provided in [`CITATION.cff`](CITATION.cff). The manuscript article DOI has **not** been assigned and should be added once available. For reproducible citation, use a fixed GitHub Release/tag (and an archival DOI if one is created).
 
-A `LICENSE` file should be added to the repository root before announcing public reuse rights. A permissive license such as **BSD 3-Clause** or **MIT** may be appropriate, subject to checking any third-party code and institutional obligations. Until a license is selected, this README does not grant reuse rights.
+The source code is distributed under the BSD 3-Clause
+License. See [LICENSE](LICENSE) for details.
