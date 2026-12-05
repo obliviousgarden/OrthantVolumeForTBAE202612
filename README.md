@@ -49,8 +49,6 @@ is available from the
 [GitHub Releases](../../releases/latest) page.
 
 Download the executable package from the release assets.
-For ZIP distributions, extract the complete archive before
-launching the application.
 
 The source-based installation instructions are provided below.
 
