@@ -18,7 +18,7 @@ OrthantVolumeForTBAE202612/
 ├── CITATION.cff
 ├── requirements.txt
 ├── .gitignore
-└── LICENSE                    # Add before publication (see below)
+└── LICENSE                    # BSD 3-Clause License
 ```
 
 - **`app/`** contains standalone scripts for the numerical experiments. Script file names refer to an earlier figure numbering scheme; **the `# Paper:` header in each script identifies the final figure/equation**.
@@ -47,13 +47,13 @@ The direct dependencies used by the checked code are **NumPy, SciPy, mpmath, psu
 From the repository root, launch the existing GUI entry point:
 
 ```powershell
-python orthant_volume_tool/app.py
+python -m orthant_volume_tool.main --gui
 ```
 
 Or use the command-line entry point with a GUI flag:
 
 ```powershell
-python -m orthant_volume_tool.main --gui
+python orthant_volume_tool/app.py
 ```
 
 The GUI implements the workflow shown in main-text **Fig. 13**: geometry analysis, computation, reference cross-checks, repeated timing, and CSV export. `Analyze`, `Compute`, `Verify`, and `Benchmark` are **independent actions with cumulative functionality**; they do not need to be clicked sequentially.
