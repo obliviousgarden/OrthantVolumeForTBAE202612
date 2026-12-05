@@ -46,7 +46,7 @@ The direct dependencies used by the checked code are **NumPy, SciPy, mpmath, psu
 
 A prebuilt Windows version of the Orthant Volume Tool
 is available from the
-[GitHub Releases](../../releases/latest) page.
+[GitHub Releases](https://github.com/obliviousgarden/OrthantVolumeForTBAE202612/releases/latest)
 
 Download the executable package from the release assets.
 
@@ -58,12 +58,6 @@ From the repository root, launch the existing GUI entry point:
 
 ```powershell
 python -m orthant_volume_tool.main --gui
-```
-
-Or use the command-line entry point with a GUI flag:
-
-```powershell
-python orthant_volume_tool/app.py
 ```
 
 The GUI implements the workflow shown in main-text **Fig. 13**: geometry analysis, computation, reference cross-checks, repeated timing, and CSV export. `Analyze`, `Compute`, `Verify`, and `Benchmark` are **independent actions with cumulative functionality**; they do not need to be clicked sequentially.
