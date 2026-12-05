@@ -1,0 +1,1016 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ui version="4.0">
+  <class>OrthantVolumeMainWindow</class>
+  <widget class="QMainWindow" name="OrthantVolumeMainWindow">
+    <property name="geometry">
+      <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>1600</width>
+        <height>930</height>
+      </rect>
+    </property>
+    <property name="windowTitle">
+      <string>Orthant Volume Lab - Calculator and Benchmark</string>
+    </property>
+    <widget class="QWidget" name="centralwidget">
+      <layout class="QVBoxLayout" name="layoutMain">
+        <item>
+          <layout class="QVBoxLayout" name="layoutHeader">
+            <item>
+              <widget class="QLabel" name="labelTitle">
+                <property name="text">
+                  <string>Orthant Volume Calculator &amp; Benchmark</string>
+                </property>
+              </widget>
+            </item>
+            <item>
+              <widget class="QLabel" name="labelSubtitle">
+                <property name="text">
+                  <string>QUICK START   1. Geometry  →  2. Analyze routes  →  3. Verify / Benchmark  →  4. Results &amp; log</string>
+                </property>
+                <property name="wordWrap">
+                  <bool>true</bool>
+                </property>
+              </widget>
+            </item>
+          </layout>
+        </item>
+        <item>
+          <layout class="QHBoxLayout" name="layoutColumns" stretch="4,8">
+            <item>
+              <widget class="QScrollArea" name="scrollInputs">
+                <property name="widgetResizable">
+                  <bool>true</bool>
+                </property>
+                <property name="frameShape">
+                  <enum>QFrame::NoFrame</enum>
+                </property>
+                <property name="horizontalScrollBarPolicy">
+                  <enum>Qt::ScrollBarAlwaysOff</enum>
+                </property>
+                <widget class="QWidget" name="scrollInputsContent">
+                  <layout class="QVBoxLayout" name="layoutInputs">
+                    <item>
+                      <widget class="QGroupBox" name="groupGeometry">
+                        <property name="title">
+                          <string>1. Geometry</string>
+                        </property>
+                        <layout class="QVBoxLayout" name="layoutGeometry">
+                          <item>
+                            <layout class="QFormLayout" name="formGeometry">
+                              <item row="0" column="0">
+                                <widget class="QLabel" name="label_comboGeometry">
+                                  <property name="text">
+                                    <string>Geometry</string>
+                                  </property>
+                                </widget>
+                              </item>
+                              <item row="0" column="1">
+                                <widget class="QComboBox" name="comboGeometry">
+                                  <item>
+                                    <property name="text">
+                                      <string>Ball</string>
+                                    </property>
+                                  </item>
+                                  <item>
+                                    <property name="text">
+                                      <string>Axis-aligned ellipsoid</string>
+                                    </property>
+                                  </item>
+                                  <property name="currentIndex">
+                                    <number>1</number>
+                                  </property>
+                                </widget>
+                              </item>
+                              <item row="1" column="0">
+                                <widget class="QLabel" name="label_spinDimension">
+                                  <property name="text">
+                                    <string>Ambient dimension N</string>
+                                  </property>
+                                </widget>
+                              </item>
+                              <item row="1" column="1">
+                                <widget class="QSpinBox" name="spinDimension">
+                                  <property name="minimum">
+                                    <number>1</number>
+                                  </property>
+                                  <property name="maximum">
+                                    <number>64</number>
+                                  </property>
+                                  <property name="value">
+                                    <number>6</number>
+                                  </property>
+                                </widget>
+                              </item>
+                            </layout>
+                          </item>
+                          <item>
+                            <widget class="QTabWidget" name="tabGeometryInput">
+                              <property name="currentIndex">
+                                <number>1</number>
+                              </property>
+                              <widget class="QWidget" name="tabNormalized">
+                                <attribute name="title">
+                                  <string>Normalized beta</string>
+                                </attribute>
+                                <layout class="QVBoxLayout" name="layoutNormalized">
+                                  <item>
+                                    <widget class="QLabel" name="labelBetaHelp">
+                                      <property name="text">
+                                        <string>Enter exactly N signed values; ||beta|| &lt; 1. Zero values are allowed.</string>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                  <item>
+                                    <widget class="QPlainTextEdit" name="editDisplacement">
+                                      <property name="plainText">
+                                        <string>0.2, -0.2, 0.2, 0, 0, 0</string>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                </layout>
+                              </widget>
+                              <widget class="QWidget" name="tabPhysical">
+                                <attribute name="title">
+                                  <string>Physical geometry</string>
+                                </attribute>
+                                <layout class="QFormLayout" name="formPhysical">
+                                  <item row="0" column="0">
+                                    <widget class="QLabel" name="label_editCenter">
+                                      <property name="text">
+                                        <string>Centre c</string>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                  <item row="0" column="1">
+                                    <widget class="QLineEdit" name="editCenter">
+                                      <property name="text">
+                                        <string>0.4, -0.2, 0.8, 0, 0, 0</string>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                  <item row="1" column="0">
+                                    <widget class="QLabel" name="label_editSemiaxes">
+                                      <property name="text">
+                                        <string>Radius R / semiaxes R_i</string>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                  <item row="1" column="1">
+                                    <widget class="QLineEdit" name="editSemiaxes">
+                                      <property name="text">
+                                        <string>2, 1, 4, 1, 1, 1</string>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                  <item row="2" column="0">
+                                    <widget class="QLabel" name="label_editOrthant">
+                                      <property name="text">
+                                        <string>Orthant signs sigma</string>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                  <item row="2" column="1">
+                                    <widget class="QLineEdit" name="editOrthant">
+                                      <property name="text">
+                                        <string>+1, +1, +1, +1, +1, +1</string>
+                                      </property>
+                                    </widget>
+                                  </item>
+                                </layout>
+                              </widget>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget class="QPushButton" name="buttonAnalyze">
+                              <property name="text">
+                                <string>Analyze geometry</string>
+                              </property>
+                            </widget>
+                          </item>
+                        </layout>
+                      </widget>
+                    </item>
+                    <item>
+                      <widget class="QGroupBox" name="groupNumerical">
+                        <property name="title">
+                          <string>2. Numerical settings</string>
+                        </property>
+                        <layout class="QVBoxLayout" name="layoutNumericalCompact">
+                          <item>
+                            <layout class="QGridLayout" name="gridNumericalBasic">
+                              <item row="0" column="0">
+                                <widget class="QLabel" name="labelAccuracy">
+                                  <property name="text">
+                                    <string>Relative-error target</string>
+                                  </property>
+                                </widget>
+                              </item>
+                              <item row="0" column="1">
+                                <widget class="QComboBox" name="comboAccuracy">
+                                  <item>
+                                    <property name="text">
+                                      <string>1e-6</string>
+                                    </property>
+                                  </item>
+                                  <item>
+                                    <property name="text">
+                                      <string>1e-8</string>
+                                    </property>
+                                  </item>
+                                  <item>
+                                    <property name="text">
+                                      <string>1e-10</string>
+                                    </property>
+                                  </item>
+                                  <item>
+                                    <property name="text">
+                                      <string>Custom</string>
+                                    </property>
+                                  </item>
+                                  <property name="currentIndex">
+                                    <number>1</number>
+                                  </property>
+                                </widget>
+                              </item>
+                              <item row="1" column="0">
+                                <widget class="QLabel" name="labelReference">
+                                  <property name="text">
+                                    <string>Reference (Verify/Benchmark)</string>
+                                  </property>
+                                </widget>
+                              </item>
+                              <item row="1" column="1">
+                                <widget class="QComboBox" name="comboReference">
+                                  <property name="currentIndex">
+                                    <number>0</number>
+                                  </property>
+                                  <item>
+                                    <property name="text">
+                                      <string>Independent if available</string>
+                                    </property>
+                                  </item>
+                                  <item>
+                                    <property name="text">
+                                      <string>Off (diagnostics only)</string>
+                                    </property>
+                                  </item>
+                                  <item>
+                                    <property name="text">
+                                      <string>Required (mark unresolved if missing)</string>
+                                    </property>
+                                  </item>
+                                  <item>
+                                    <property name="text">
+                                      <string>Randomized QMC (approximate)</string>
+                                    </property>
+                                  </item>
+                                  <item>
+                                    <property name="text">
+                                      <string>Inverse Laplace (slow, cross-checked)</string>
+                                    </property>
+                                  </item>
+                                </widget>
+                              </item>
+                              <item row="2" column="0">
+                                <widget class="QCheckBox" name="checkHybrid">
+                                  <property name="text">
+                                    <string>Run Hybrid</string>
+                                  </property>
+                                  <property name="checked">
+                                    <bool>true</bool>
+                                  </property>
+                                </widget>
+                              </item>
+                              <item row="2" column="1">
+                                <widget class="QCheckBox" name="checkAono">
+                                  <property name="text">
+                                    <string>Run Aono</string>
+                                  </property>
+                                  <property name="checked">
+                                    <bool>true</bool>
+                                  </property>
+                                </widget>
+                              </item>
+                              <item row="3" column="0">
+                                <widget class="QLabel" name="labelWorkingPrecision">
+                                  <property name="text">
+                                    <string>Extra Hybrid precision</string>
+                                  </property>
+                                </widget>
+                              </item>
+                              <item row="3" column="1">
+                                <widget class="QComboBox" name="comboWorkingPrecision">
+                                  <property name="currentIndex">
+                                    <number>3</number>
+                                  </property>
+                                  <item>
+                                    <property name="text">
+                                      <string>Original float64</string>
+                                    </property>
+                                  </item>
+                                  <item>
+                                    <property name="text">
+                                      <string>Symmetry-grouped 16 dps (equal |beta|)</string>
+                                    </property>
+                                  </item>
+                                  <item>
+                                    <property name="text">
+                                      <string>Symmetry-grouped 24 dps (equal |beta|)</string>
+                                    </property>
+                                  </item>
+                                  <item>
+                                    <property name="text">
+                                      <string>Symmetry-grouped 32 dps (equal |beta|)</string>
+                                    </property>
+                                  </item>
+                                  <item>
+                                    <property name="text">
+                                      <string>Symmetry-grouped 50 dps (equal |beta|)</string>
+                                    </property>
+                                  </item>
+                                  <item>
+                                    <property name="text">
+                                      <string>Symmetry-grouped 75 dps (equal |beta|)</string>
+                                    </property>
+                                  </item>
+                                  <item>
+                                    <property name="text">
+                                      <string>Raw-subset mpmath 50 dps (limited)</string>
+                                    </property>
+                                  </item>
+                                  <item>
+                                    <property name="text">
+                                      <string>Raw-subset mpmath 75 dps (limited)</string>
+                                    </property>
+                                  </item>
+                                </widget>
+                              </item>
+                              <item row="4" column="0">
+                                <widget class="QLabel" name="labelKAono">
+                                  <property name="text">
+                                    <string>Aono K ceiling</string>
+                                  </property>
+                                </widget>
+                              </item>
+                              <item row="4" column="1">
+                                <widget class="QComboBox" name="comboKAono">
+                                  <item>
+                                    <property name="text">
+                                      <string>2^16</string>
+                                    </property>
+                                  </item>
+                                  <item>
+                                    <property name="text">
+                                      <string>2^18</string>
+                                    </property>
+                                  </item>
+                                  <item>
+                                    <property name="text">
+                                      <string>2^20</string>
+                                    </property>
+                                  </item>
+                                  <item>
+                                    <property name="text">
+                                      <string>2^22</string>
+                                    </property>
+                                  </item>
+                                  <property name="currentIndex">
+                                    <number>0</number>
+                                  </property>
+                                </widget>
+                              </item>
+                            </layout>
+                          </item>
+                          <item>
+                            <widget class="QToolButton" name="toggleAdvancedNumerical">
+                              <property name="text">
+                                <string>Advanced numerical options  ▸</string>
+                              </property>
+                              <property name="checkable">
+                                <bool>true</bool>
+                              </property>
+                              <property name="checked">
+                                <bool>false</bool>
+                              </property>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget class="QWidget" name="panelAdvancedNumerical">
+                              <layout class="QGridLayout" name="gridNumericalAdvanced">
+                                <item row="0" column="0">
+                                  <widget class="QLabel" name="labelKFa">
+                                    <property name="text">
+                                      <string>Max K_FA</string>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item row="0" column="1">
+                                  <widget class="QSpinBox" name="spinKFaMax">
+                                    <property name="minimum">
+                                      <number>256</number>
+                                    </property>
+                                    <property name="maximum">
+                                      <number>16384</number>
+                                    </property>
+                                    <property name="value">
+                                      <number>16384</number>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item row="1" column="0">
+                                  <widget class="QLabel" name="labelAonoTerms">
+                                    <property name="text">
+                                      <string>Aono fixed K (no ref/scan)</string>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item row="1" column="1">
+                                  <widget class="QSpinBox" name="spinAonoTerms">
+                                    <property name="minimum">
+                                      <number>16</number>
+                                    </property>
+                                    <property name="maximum">
+                                      <number>4194304</number>
+                                    </property>
+                                    <property name="value">
+                                      <number>256</number>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item row="2" column="0">
+                                  <widget class="QLabel" name="labelRepeats">
+                                    <property name="text">
+                                      <string>Timing repetitions</string>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item row="2" column="1">
+                                  <widget class="QSpinBox" name="spinRepeats">
+                                    <property name="minimum">
+                                      <number>3</number>
+                                    </property>
+                                    <property name="maximum">
+                                      <number>101</number>
+                                    </property>
+                                    <property name="value">
+                                      <number>3</number>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item row="3" column="0">
+                                  <widget class="QCheckBox" name="checkChi">
+                                    <property name="text">
+                                      <string>Estimate cancellation</string>
+                                    </property>
+                                    <property name="checked">
+                                      <bool>true</bool>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item row="3" column="1">
+                                  <widget class="QCheckBox" name="checkAutoCutoff">
+                                    <property name="text">
+                                      <string>Scan Aono K if reference available</string>
+                                    </property>
+                                    <property name="checked">
+                                      <bool>true</bool>
+                                    </property>
+                                  </widget>
+                                </item>
+                              </layout>
+                            </widget>
+                          </item>
+                        </layout>
+                      </widget>
+                    </item>
+                    <item>
+                      <widget class="QGroupBox" name="groupResources">
+                        <property name="title">
+                          <string>3. Resource limits (optional)</string>
+                        </property>
+                        <layout class="QVBoxLayout" name="layoutResourcesCompact">
+                          <item>
+                            <widget class="QLabel" name="labelResourceSummary">
+                              <property name="text">
+                                <string>Default limits: 4096 Hybrid subsets; Aono chunk ≤ 262144 K×N entries.
+Expand to change grouped/raw high-precision budgets.</string>
+                              </property>
+                              <property name="wordWrap">
+                                <bool>true</bool>
+                              </property>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget class="QToolButton" name="toggleAdvancedResources">
+                              <property name="text">
+                                <string>Edit resource limits  ▸</string>
+                              </property>
+                              <property name="checkable">
+                                <bool>true</bool>
+                              </property>
+                              <property name="checked">
+                                <bool>false</bool>
+                              </property>
+                            </widget>
+                          </item>
+                          <item>
+                            <widget class="QWidget" name="panelAdvancedResources">
+                              <layout class="QFormLayout" name="formResources">
+                                <item row="0" column="0">
+                                  <widget class="QLabel" name="label_spinMaxSubsets">
+                                    <property name="text">
+                                      <string>Max Hybrid subset count</string>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item row="0" column="1">
+                                  <widget class="QSpinBox" name="spinMaxSubsets">
+                                    <property name="minimum">
+                                      <number>1</number>
+                                    </property>
+                                    <property name="maximum">
+                                      <number>1073741824</number>
+                                    </property>
+                                    <property name="value">
+                                      <number>4096</number>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item row="1" column="0">
+                                  <widget class="QLabel" name="label_spinAonoChunkElements">
+                                    <property name="text">
+                                      <string>Aono max K*N entries / chunk</string>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item row="1" column="1">
+                                  <widget class="QSpinBox" name="spinAonoChunkElements">
+                                    <property name="minimum">
+                                      <number>128</number>
+                                    </property>
+                                    <property name="maximum">
+                                      <number>8000000</number>
+                                    </property>
+                                    <property name="value">
+                                      <number>262144</number>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item row="2" column="0">
+                                  <widget class="QLabel" name="label_spinGroupedMaxGroups">
+                                    <property name="text">
+                                      <string>Max grouped cardinality groups</string>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item row="2" column="1">
+                                  <widget class="QSpinBox" name="spinGroupedMaxGroups">
+                                    <property name="minimum">
+                                      <number>1</number>
+                                    </property>
+                                    <property name="maximum">
+                                      <number>256</number>
+                                    </property>
+                                    <property name="value">
+                                      <number>128</number>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item row="3" column="0">
+                                  <widget class="QLabel" name="label_spinGroupedMaxOrder">
+                                    <property name="text">
+                                      <string>Grouped max K_FA</string>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item row="3" column="1">
+                                  <widget class="QSpinBox" name="spinGroupedMaxOrder">
+                                    <property name="minimum">
+                                      <number>16</number>
+                                    </property>
+                                    <property name="maximum">
+                                      <number>16384</number>
+                                    </property>
+                                    <property name="value">
+                                      <number>16384</number>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item row="4" column="0">
+                                  <widget class="QLabel" name="label_comboGroupedTail">
+                                    <property name="text">
+                                      <string>Grouped FA relative tail budget</string>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item row="4" column="1">
+                                  <widget class="QComboBox" name="comboGroupedTail">
+                                    <item>
+                                      <property name="text">
+                                        <string>1e-30</string>
+                                      </property>
+                                    </item>
+                                    <item>
+                                      <property name="text">
+                                        <string>1e-40</string>
+                                      </property>
+                                    </item>
+                                    <item>
+                                      <property name="text">
+                                        <string>1e-55</string>
+                                      </property>
+                                    </item>
+                                    <property name="currentIndex">
+                                      <number>2</number>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item row="5" column="0">
+                                  <widget class="QLabel" name="label_spinRawMaxSupport">
+                                    <property name="text">
+                                      <string>Raw mpmath max support</string>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item row="5" column="1">
+                                  <widget class="QSpinBox" name="spinRawMaxSupport">
+                                    <property name="minimum">
+                                      <number>1</number>
+                                    </property>
+                                    <property name="maximum">
+                                      <number>12</number>
+                                    </property>
+                                    <property name="value">
+                                      <number>8</number>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item row="6" column="0">
+                                  <widget class="QLabel" name="label_spinRawMaxOrder">
+                                    <property name="text">
+                                      <string>Raw mpmath max K_FA</string>
+                                    </property>
+                                  </widget>
+                                </item>
+                                <item row="6" column="1">
+                                  <widget class="QSpinBox" name="spinRawMaxOrder">
+                                    <property name="minimum">
+                                      <number>16</number>
+                                    </property>
+                                    <property name="maximum">
+                                      <number>8192</number>
+                                    </property>
+                                    <property name="value">
+                                      <number>384</number>
+                                    </property>
+                                  </widget>
+                                </item>
+                              </layout>
+                            </widget>
+                          </item>
+                        </layout>
+                      </widget>
+                    </item>
+                    <item>
+                      <widget class="QGroupBox" name="groupActions">
+                        <property name="title">
+                          <string>4. Run / export</string>
+                        </property>
+                        <layout class="QVBoxLayout" name="layoutActionsWithHelp">
+                          <item>
+                            <layout class="QHBoxLayout" name="layoutRunButtons">
+                              <item>
+                                <widget class="QPushButton" name="buttonCompute">
+                                  <property name="text">
+                                    <string>Compute</string>
+                                  </property>
+                                </widget>
+                              </item>
+                              <item>
+                                <widget class="QPushButton" name="buttonVerify">
+                                  <property name="text">
+                                    <string>Verify</string>
+                                  </property>
+                                </widget>
+                              </item>
+                              <item>
+                                <widget class="QPushButton" name="buttonBenchmark">
+                                  <property name="text">
+                                    <string>Benchmark</string>
+                                  </property>
+                                </widget>
+                              </item>
+                              <item>
+                                <widget class="QPushButton" name="buttonExport">
+                                  <property name="text">
+                                    <string>Export CSV</string>
+                                  </property>
+                                </widget>
+                              </item>
+                            </layout>
+                          </item>
+                          <item>
+                            <widget class="QLabel" name="labelActionsHelp">
+                              <property name="text">
+                                <string>Each action starts a fresh run. Compute does NOT validate; Verify adds an independent check; Benchmark adds timings to Verify. No cached reuse.</string>
+                              </property>
+                              <property name="wordWrap">
+                                <bool>true</bool>
+                              </property>
+                            </widget>
+                          </item>
+                        </layout>
+                      </widget>
+                    </item>
+                    <item>
+                      <spacer name="leftSpacer">
+                        <property name="orientation">
+                          <enum>Qt::Vertical</enum>
+                        </property>
+                        <property name="sizeHint" stdset="0">
+                          <size>
+                            <width>20</width>
+                            <height>40</height>
+                          </size>
+                        </property>
+                      </spacer>
+                    </item>
+                  </layout>
+                </widget>
+              </widget>
+            </item>
+            <item>
+              <layout class="QVBoxLayout" name="layoutResults">
+                <item>
+                  <widget class="QGroupBox" name="groupDescriptors">
+                    <property name="title">
+                      <string>Derived geometric descriptors (read-only)</string>
+                    </property>
+                    <layout class="QGridLayout" name="gridDescriptors">
+                      <item row="0" column="0">
+                        <widget class="QLabel" name="labeleditDerivedN">
+                          <property name="text">
+                            <string>N</string>
+                          </property>
+                        </widget>
+                      </item>
+                      <item row="0" column="1">
+                        <widget class="QLineEdit" name="editDerivedN">
+                          <property name="text">
+                            <string>-</string>
+                          </property>
+                          <property name="readOnly">
+                            <bool>true</bool>
+                          </property>
+                        </widget>
+                      </item>
+                      <item row="0" column="2">
+                        <widget class="QLabel" name="labeleditSupport">
+                          <property name="text">
+                            <string>s</string>
+                          </property>
+                        </widget>
+                      </item>
+                      <item row="0" column="3">
+                        <widget class="QLineEdit" name="editSupport">
+                          <property name="text">
+                            <string>-</string>
+                          </property>
+                          <property name="readOnly">
+                            <bool>true</bool>
+                          </property>
+                        </widget>
+                      </item>
+                      <item row="0" column="4">
+                        <widget class="QLabel" name="labeleditRadiusDerived">
+                          <property name="text">
+                            <string>r</string>
+                          </property>
+                        </widget>
+                      </item>
+                      <item row="0" column="5">
+                        <widget class="QLineEdit" name="editRadiusDerived">
+                          <property name="text">
+                            <string>-</string>
+                          </property>
+                          <property name="readOnly">
+                            <bool>true</bool>
+                          </property>
+                        </widget>
+                      </item>
+                      <item row="1" column="0">
+                        <widget class="QLabel" name="labeleditRhoNT">
+                          <property name="text">
+                            <string>rho_NT</string>
+                          </property>
+                        </widget>
+                      </item>
+                      <item row="1" column="1">
+                        <widget class="QLineEdit" name="editRhoNT">
+                          <property name="text">
+                            <string>-</string>
+                          </property>
+                          <property name="readOnly">
+                            <bool>true</bool>
+                          </property>
+                        </widget>
+                      </item>
+                      <item row="1" column="2">
+                        <widget class="QLabel" name="labeleditRhoMinus">
+                          <property name="text">
+                            <string>rho_minus</string>
+                          </property>
+                        </widget>
+                      </item>
+                      <item row="1" column="3">
+                        <widget class="QLineEdit" name="editRhoMinus">
+                          <property name="text">
+                            <string>-</string>
+                          </property>
+                          <property name="readOnly">
+                            <bool>true</bool>
+                          </property>
+                        </widget>
+                      </item>
+                      <item row="1" column="4">
+                        <widget class="QLabel" name="labeleditRhoAnis">
+                          <property name="text">
+                            <string>rho_anis</string>
+                          </property>
+                        </widget>
+                      </item>
+                      <item row="1" column="5">
+                        <widget class="QLineEdit" name="editRhoAnis">
+                          <property name="text">
+                            <string>-</string>
+                          </property>
+                          <property name="readOnly">
+                            <bool>true</bool>
+                          </property>
+                        </widget>
+                      </item>
+                    </layout>
+                  </widget>
+                </item>
+                <item>
+                  <widget class="QGroupBox" name="groupRoutes">
+                    <property name="title">
+                      <string>Selected routes and numerical risk</string>
+                    </property>
+                    <layout class="QFormLayout" name="formRoutes">
+                      <item row="0" column="0">
+                        <widget class="QLabel" name="label_editHybridRoute">
+                          <property name="text">
+                            <string>Fig. 5 · complete volume</string>
+                          </property>
+                        </widget>
+                      </item>
+                      <item row="0" column="1">
+                        <widget class="QLineEdit" name="editHybridRoute">
+                          <property name="text">
+                            <string>Awaiting geometry analysis</string>
+                          </property>
+                          <property name="readOnly">
+                            <bool>true</bool>
+                          </property>
+                        </widget>
+                      </item>
+                      <item row="1" column="0">
+                        <widget class="QLabel" name="label_editGRoute">
+                          <property name="text">
+                            <string>Fig. 4 · subset terms</string>
+                          </property>
+                        </widget>
+                      </item>
+                      <item row="1" column="1">
+                        <widget class="QLineEdit" name="editGRoute">
+                          <property name="text">
+                            <string>Not evaluated</string>
+                          </property>
+                          <property name="readOnly">
+                            <bool>true</bool>
+                          </property>
+                        </widget>
+                      </item>
+                      <item row="2" column="0">
+                        <widget class="QLabel" name="label_editRisk">
+                          <property name="text">
+                            <string>Cancellation risk</string>
+                          </property>
+                        </widget>
+                      </item>
+                      <item row="2" column="1">
+                        <widget class="QLineEdit" name="editRisk">
+                          <property name="text">
+                            <string>Not assessed</string>
+                          </property>
+                          <property name="readOnly">
+                            <bool>true</bool>
+                          </property>
+                        </widget>
+                      </item>
+                    </layout>
+                  </widget>
+                </item>
+                <item>
+                  <widget class="QGroupBox" name="groupResults">
+                    <property name="title">
+                      <string>Computed volumes and timing</string>
+                    </property>
+                    <layout class="QVBoxLayout" name="layoutBenchmarkResults">
+                      <item>
+                        <widget class="QLabel" name="labelTableHint">
+                          <property name="text">
+                            <string>Green/red method: Hybrid/Aono speed; gray REF de Hoog / REF Talbot; Status REF. PASS / REF. FAIL: inversion cross-check; Grouped keeps PASS/FAIL.</string>
+                          </property>
+                          <property name="wordWrap">
+                            <bool>true</bool>
+                          </property>
+                        </widget>
+                      </item>
+                      <item>
+                        <widget class="QTableWidget" name="tableBenchmark">
+                          <property name="rowCount">
+                            <number>0</number>
+                          </property>
+                          <property name="columnCount">
+                            <number>8</number>
+                          </property>
+                          <column>
+                            <property name="text">
+                              <string>Method</string>
+                            </property>
+                          </column>
+                          <column>
+                            <property name="text">
+                              <string>U (unit)</string>
+                            </property>
+                          </column>
+                          <column>
+                            <property name="text">
+                              <string>V (physical)</string>
+                            </property>
+                          </column>
+                          <column>
+                            <property name="text">
+                              <string>Rel. err</string>
+                            </property>
+                          </column>
+                          <column>
+                            <property name="text">
+                              <string>Status</string>
+                            </property>
+                          </column>
+                          <column>
+                            <property name="text">
+                              <string>t (ms)</string>
+                            </property>
+                          </column>
+                          <column>
+                            <property name="text">
+                              <string>S_H/A</string>
+                            </property>
+                          </column>
+                          <column>
+                            <property name="text">
+                              <string>K</string>
+                            </property>
+                          </column>
+                        </widget>
+                      </item>
+                    </layout>
+                  </widget>
+                </item>
+                <item>
+                  <widget class="QGroupBox" name="groupDiagnostics">
+                    <property name="title">
+                      <string>Detailed diagnostic report</string>
+                    </property>
+                    <layout class="QVBoxLayout" name="layoutDiagnostics">
+                      <item>
+                        <widget class="QPlainTextEdit" name="editDiagnostics">
+                          <property name="readOnly">
+                            <bool>true</bool>
+                          </property>
+                          <property name="plainText">
+                            <string>Waiting for calculation. No independent reference has been loaded.
+</string>
+                          </property>
+                        </widget>
+                      </item>
+                    </layout>
+                  </widget>
+                </item>
+              </layout>
+            </item>
+          </layout>
+        </item>
+      </layout>
+    </widget>
+    <widget class="QStatusBar" name="statusbar" />
+  </widget>
+  <resources />
+  <connections />
+</ui>
