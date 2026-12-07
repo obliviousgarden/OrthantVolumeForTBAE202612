@@ -15,8 +15,7 @@ OrthantVolumeForTBAE202612/
 │   ├── README.md               # Dataset inventory, provenance, and figure correspondence
 │   ├── table1_*.csv
 │   ├── fig4a_*.csv ... fig9_jcs_*.csv
-│   ├── plot8colorcode.xlsx
-│   └── summary of simulations-20261124.xlsx
+│   └── plot8colorcode.xlsx
 ├── orthant_volume_tool/        # GUI, CLI, computational backends, and regression tests
 ├── README.md
 ├── CITATION.cff
@@ -26,7 +25,7 @@ OrthantVolumeForTBAE202612/
 ```
 
 - **[`app/`](app/)** contains standalone scripts for the manuscript's numerical experiments. The script filenames preserve an **earlier figure numbering scheme**; their `# Paper:` headers identify the final figure, section, or equation.
-- **[`csv_data/`](csv_data/)** contains **46 CSV files** and **two auxiliary XLSX workbooks**. See [`csv_data/README.md`](csv_data/README.md) for the complete dataset map and the distinction between `raw`, `summary`, `plot`, and other processed tables.
+- **[`csv_data/`](csv_data/)** contains **46 CSV files** and **one auxiliary XLSX workbook**. See [`csv_data/README.md`](csv_data/README.md) for the complete dataset map and the distinction between `raw`, `summary`, `plot`, and other processed tables.
 - **[`orthant_volume_tool/`](orthant_volume_tool/)** contains the GUI and command-line calculator, evaluation backends, benchmarking utilities, and unit tests. The Qt Designer layout is `orthant_volume_tool/gui/main_window.ui`.
 
 Some numerical components are duplicated between `app/` and `orthant_volume_tool/` for historical reasons. Their tested structures are retained rather than refactored solely for publication.
