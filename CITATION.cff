@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the versioned software archive and the accompanying manuscript when using this code or its numerical datasets."
 type: software
 title: "Orthant Volume Tool"
+version: "1.0.0"
 authors:
   - family-names: Wang
     given-names: Cheng
