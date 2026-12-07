@@ -1,9 +1,22 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite this repository."
+message: "Please cite the versioned software archive and the accompanying manuscript when using this code or its numerical datasets."
 type: software
-title: "OrthantVolumeForTBAE202612"
+title: "Orthant Volume Tool"
 authors:
   - family-names: Wang
     given-names: Cheng
+abstract: >-
+  Research software and reproducibility datasets for analytical orthant-volume
+  evaluation of translated balls and axis-aligned ellipsoids, including
+  subset/Lauricella representations, low-dimensional and low-support reductions,
+  a support-first Hybrid evaluator, accuracy-matched comparisons with the
+  Aono Fourier-Fresnel method, numerical validation, and a graphical calculator.
+keywords:
+  - orthant volume
+  - Lauricella hypergeometric function
+  - high-dimensional geometry
+  - numerical integration
+  - Hybrid algorithm
+  - reproducible research
 repository-code: "https://github.com/obliviousgarden/OrthantVolumeForTBAE202612"
 license: BSD-3-Clause
