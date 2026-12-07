@@ -114,7 +114,7 @@ The publication-cleanup pass was checked for unchanged Python executable tokens/
 - **Aono** provides the Fourier–Fresnel comparison method for accuracy-matched benchmarking.
 - **Independent references** based on de Hoog and Talbot inversions are numerical agreement checks where available, not mathematically certified enclosures.
 - **`PASS` / `REF. PASS`** means the implemented numerical criteria were satisfied, not that a rigorous accuracy guarantee has been established.
-- **Cancellation** may substantially impair unsigned accuracy for signed subset summation. The symmetry-grouped high-precision experiment assesses a specific negative-equal test grid; it is not a universal guarantee for arbitrary geometries.
+- **Cancellation** may substantially impair numerical accuracy for signed subset summation. The symmetry-grouped high-precision experiment assesses a specific negative-equal test grid; it is not a universal guarantee for arbitrary geometries.
 - **Reproduction of speed ratios** should distinguish the archived measurements from fresh reruns, since processor, operating system, library versions, and timing conditions matter.
 
 ## Citation, releases, and license

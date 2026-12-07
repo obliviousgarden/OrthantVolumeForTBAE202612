@@ -2,7 +2,7 @@
 
 This directory contains numerical results accompanying **“Analytical orthant-volume formulae for translated balls and axis-aligned ellipsoids”** (manuscript prepared for the *Journal of Scientific Computing*).
 
-It contains **46 CSV files** and **two supplementary XLSX workbooks** in the current GitHub repository. The CSV files are archived output snapshots of the standalone scripts under [`../app/`](../app/). The `plot` and Origin-specific tables were used as inputs to prepare plots in **OriginPro**; they are not screenshots or OriginPro project files.
+It contains **46 CSV files** and **one supplementary XLSX workbooks** in the current GitHub repository. The CSV files are archived output snapshots of the standalone scripts under [`../app/`](../app/). The `plot` and Origin-specific tables were used as inputs to prepare plots in **OriginPro**; they are not screenshots or OriginPro project files.
 
 ## Interpreting filenames
 
@@ -35,7 +35,7 @@ It contains **46 CSV files** and **two supplementary XLSX workbooks** in the cur
 | Supplementary Sec. S9 / Fig. S8 | `simulation_fig8_s9.py` | `fig8_s9_raw.csv`, `fig8_s9_summary.csv`, `fig8_s9_plot.csv`, `fig8_s9_origin_S1.csv`, `fig8_s9_origin_S2.csv`, `fig8_s9_origin_S3.csv` | Independent high-precision stability audit and Origin-oriented exports |
 | Fig. 12 | `simulation_fig9.py` | `fig9_jcs_min_digits_per_geometry.csv`, `fig9_jcs_precision_by_digits.csv`, `fig9_jcs_precision_by_radius.csv`, `fig9_jcs_precision_by_support.csv` | Symmetry-grouped precision recovery, by geometry, precision, radius, and support |
 
-**Auxiliary workbooks:** `plot8colorcode.xlsx` stores plotting/color-mapping support information. `summary of simulations-20261124.xlsx` is a separately supplied simulation-summary workbook. These workbooks are not CSV inputs required by the documented Python entry points; inspect their sheets before interpreting or reusing them as numerical evidence.
+**Auxiliary workbooks:** `plot8colorcode.xlsx` stores plotting/color-mapping support information. This workbook is not CSV inputs required by the documented Python entry points; inspect their sheets before interpreting or reusing them as numerical evidence.
 
 ## Fig. 11 and Supplementary S9: data coverage
 
