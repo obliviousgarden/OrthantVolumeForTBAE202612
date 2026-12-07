@@ -44,7 +44,7 @@ python -m pip install -r requirements.txt
 
 On Linux/macOS, use `source .venv/bin/activate` instead of the PowerShell activation command.
 
-The principal direct dependencies are **NumPy, SciPy, mpmath, psutil, and PySide6**. [`requirements.txt`](requirements.txt) specifies compatibility ranges, **not** a fully locked environment. The versions and hardware used for the published timings are described in Supplementary Sec. S5; benchmark timings are hardware- and environment-dependent.
+The principal direct dependencies are **NumPy, SciPy, mpmath, psutil, and PySide6**. [`requirements.txt`](requirements.txt) specifies compatibility ranges, **not** a fully locked environment. The versions and hardware used for the reported timings are described in Supplementary Sec. S5; benchmark timings are hardware- and environment-dependent.
 
 ## Running the calculator
 
