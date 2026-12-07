@@ -1,0 +1,13 @@
+N,FA_max_order_allowed,centered_value,centered_reference,centered_abs_error,centered_rel_error,centered_FA_order,centered_FA_converged,centered_cancellation,partition_case_count,partition_success_count,partition_failure_count,partition_success_fraction,partition_success_label,partition_failed_cases,partition_r_min,partition_r_max,partition_max_abs_error,partition_max_rel_error,partition_median_rel_error,partition_all_converged,partition_max_FA_order,partition_cases_order_gt_128,partition_max_cancellation,partition_max_invalid_orthants,partition_max_nonfinite_orthants,partition_worst_r,partition_worst_kind,partition_worst_replicate
+1,16384,1.0,1.0,0.0,0.0,0,True,1.0,0,0,0,nan,,,nan,nan,nan,nan,nan,nan,nan,0,nan,nan,nan,nan,,nan
+2,16384,0.7853981633974483,0.7853981633974483,0.0,0.0,0,True,1.0,30,30,0,1.0,30/30,,0.2,0.9,0.0,0.0,0.0,True,128,0,244.72086080479238,0,0,0.2,equal,1
+3,16384,0.5235987755982989,0.5235987755982989,0.0,0.0,0,True,1.0,30,30,0,1.0,30/30,,0.2,0.9,0.0,0.0,0.0,True,256,1,3107.071173278273,0,0,0.2,equal,1
+4,16384,0.30842513753404244,0.30842513753404244,0.0,0.0,0,True,1.0,30,30,0,1.0,30/30,,0.2,0.9,0.0,0.0,0.0,True,128,0,39349.71928426042,0,0,0.2,equal,1
+5,16384,0.16449340668482262,0.16449340668482262,0.0,0.0,0,True,1.0,30,30,0,1.0,30/30,,0.2,0.9,0.0,0.0,0.0,True,128,0,497991.51842784917,0,0,0.2,equal,1
+6,16384,0.08074551218828077,0.08074551218828077,0.0,0.0,0,True,1.0,30,30,0,1.0,30/30,,0.2,0.9,0.0,0.0,0.0,True,128,0,6300685.228762129,0,0,0.2,equal,1
+8,16384,0.0158543442438155,0.0158543442438155,0.0,0.0,0,True,1.0,0,0,0,nan,,,nan,nan,nan,nan,nan,nan,nan,0,nan,nan,nan,nan,,nan
+10,16384,0.00249039457019272,0.00249039457019272,0.0,0.0,0,True,1.0,0,0,0,nan,,,nan,nan,nan,nan,nan,nan,nan,0,nan,nan,nan,nan,,nan
+12,16384,0.00032599188692738996,0.00032599188692738996,0.0,0.0,0,True,1.0,0,0,0,nan,,,nan,nan,nan,nan,nan,nan,nan,0,nan,nan,nan,nan,,nan
+16,16384,3.590860448591509e-06,3.590860448591509e-06,0.0,0.0,0,True,1.0,0,0,0,nan,,,nan,nan,nan,nan,nan,nan,nan,0,nan,nan,nan,nan,,nan
+24,16384,1.1501159127974046e-10,1.1501159127974046e-10,0.0,0.0,0,True,1.0,0,0,0,nan,,,nan,nan,nan,nan,nan,nan,nan,0,nan,nan,nan,nan,,nan
+32,16384,1.0018864616362713e-15,1.0018864616362713e-15,0.0,0.0,0,True,1.0,0,0,0,nan,,,nan,nan,nan,nan,nan,nan,nan,0,nan,nan,nan,nan,,nan
