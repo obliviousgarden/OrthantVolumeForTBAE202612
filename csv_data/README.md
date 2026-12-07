@@ -2,7 +2,7 @@
 
 This directory contains numerical results accompanying **“Analytical orthant-volume formulae for translated balls and axis-aligned ellipsoids”** (manuscript prepared for the *Journal of Scientific Computing*).
 
-It contains **46 CSV files** and **one supplementary XLSX workbook** in the current GitHub repository. The CSV files are archived output snapshots of the standalone scripts under [`../app/`](../app/). The `plot` and Origin-specific tables were used as inputs to prepare plots in **OriginPro**; they are not screenshots or OriginPro project files.
+It contains **46 CSV files** and **one auxiliary XLSX workbook** in the current GitHub repository. The CSV files are archived output snapshots of the standalone scripts under [`../app/`](../app/). The `plot` and Origin-specific tables were used as inputs to prepare plots in **OriginPro**; they are not screenshots or OriginPro project files.
 
 ## Interpreting filenames
 
@@ -36,6 +36,7 @@ It contains **46 CSV files** and **one supplementary XLSX workbook** in the curr
 | Fig. 12 | `simulation_fig9.py` | `fig9_jcs_min_digits_per_geometry.csv`, `fig9_jcs_precision_by_digits.csv`, `fig9_jcs_precision_by_radius.csv`, `fig9_jcs_precision_by_support.csv` | Symmetry-grouped precision recovery, by geometry, precision, radius, and support |
 
 **Auxiliary workbook:** `plot8colorcode.xlsx` stores plotting/color-mapping support information. This workbook is not required by the documented Python entry points; inspect its sheets before interpreting or reusing it as numerical evidence.
+
 ## Fig. 11 and Supplementary S9: data coverage
 
 - `fig8_raw.csv`: **17,442** geometry/target records from the method-selection experiment.
@@ -57,6 +58,28 @@ These row counts exclude CSV headers and describe the provided manuscript datase
 
 4. Inspect the script's configured result directory (often named `results_*` beneath `app/`). **Scripts do not necessarily write directly into `csv_data/`.** Compare fresh outputs against these archived CSV snapshots only after checking the same parameters, dependencies, and timing conditions.
 5. For plotting, import the applicable `*_plot.csv`, `*_summary.csv`, `*_boxplot_long.csv`, or `*_origin_*.csv` into OriginPro and follow the final manuscript figures and their captions. The specific OriginPro plot project/style files are not included here.
+
+### Cross-experiment data dependencies
+
+The files in `csv_data/` are archived results and are **not automatically discovered** by every simulation script. In particular, the Supplementary S9 stability audit and the main-text Fig. 12 precision-recovery experiment reuse outputs from earlier calculations. Run the following commands from the **repository root**.
+
+**Supplementary S9 / Fig. S8:** `simulation_fig8_s9.py` requires the per-geometry results from Fig. 11. Specify the archived input explicitly with `--raw`:
+
+```powershell
+python app/simulation_fig8_s9.py --raw csv_data/fig8_raw.csv --output-dir app/results_fig8_S9_V20261124
+```
+
+This performs the high-precision audit again; it may take substantial computation time. The supplied `fig8_s9_*.csv` files can be inspected directly without rerunning the audit.
+
+**Main-text Fig. 12:** `simulation_fig9.py` uses the independent-reference records from `fig8_s9_raw.csv`. With its repository-default setting `REFERENCE_SOURCE = "csv"`, the script does not automatically locate that file in `csv_data/`. To run it **without modifying the Python source**, place a copy in a directory recognized by the script:
+
+```powershell
+New-Item -ItemType Directory -Force app/results_fig8_S9_V20261124 | Out-Null
+Copy-Item csv_data/fig8_s9_raw.csv app/results_fig8_S9_V20261124/fig8_s9_raw.csv
+python app/simulation_fig9.py
+```
+
+Alternatively, set `S8_REFERENCE_CSV` in `app/simulation_fig9.py` to an explicit path to `csv_data/fig8_s9_raw.csv`. Fig. 12's calculation is also computationally intensive. The four archived `fig9_jcs_*.csv` tables are provided for examining the reported results without rerunning it.
 
 Some full-scale benchmarks require significant computation and can use checkpoints or previously generated numerical results. Source scripts are provided as evidence of the numerical procedure; the archived tables allow result inspection without rerunning every benchmark. Relative performance can change with hardware, software versions, and system load.
 
