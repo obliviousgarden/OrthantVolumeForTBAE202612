@@ -2,7 +2,7 @@
 
 This directory contains numerical results accompanying **“Analytical orthant-volume formulae for translated balls and axis-aligned ellipsoids”** (manuscript prepared for the *Journal of Scientific Computing*).
 
-It contains **46 CSV files** and **one auxiliary XLSX workbook** in the current GitHub repository. The CSV files are archived output snapshots of the standalone scripts under [`../app/`](../app/). The `plot` and Origin-specific tables were used as inputs to prepare plots in **OriginPro**; they are not screenshots or OriginPro project files.
+It contains **46 CSV files** and **one auxiliary XLSX workbook**. The v1.0.1 documentation revision updates the correspondence with the final submission manuscript; the numerical datasets and legacy filenames from v1.0.0 are retained. The CSV files are archived output snapshots of the standalone scripts under [`../app/`](../app/). The `plot` and Origin-specific tables were used as inputs to prepare plots in **OriginPro**; they are not screenshots or OriginPro project files.
 
 ## Interpreting filenames
 
@@ -12,28 +12,30 @@ It contains **46 CSV files** and **one auxiliary XLSX workbook** in the current 
 - **`boxplot_long`**: long-form entries for the QMC standardized-residual box plots.
 - **`diagnostics`**: supplementary numerical diagnostics, not a separate figure's raw trials.
 - **`selection`**: accuracy-target-specific method-selection categories derived from the Fig. 11 analysis.
-- **`origin_S1/S2/S3`**: Origin-oriented data exports for the Supplementary S9 figures/tables.
+- **`origin_S1/S2/S3`**: legacy Origin-oriented exports for Supplementary Fig. S8. Their suffixes do not specify the final panel order.
 - **`fig9_jcs_*`**: grouped precision-recovery outputs rather than an exhaustive archive of every intermediate arbitrary-precision evaluation.
 
-**Legacy numbering:** `fig4a` in a filename does **not** mean main-text Fig. 4. These names were retained from the simulation development history. The final figure is identified by the `# Paper:` header at the top of the producing Python script.
+**Legacy numbering:** `fig4a` in a filename does **not** mean main-text Fig. 4. These names were retained from the simulation development history. Script headers and internal documentation can also retain earlier numbering. The correspondence in this README takes precedence for the final manuscript.
 
 ## Files by experiment
 
 | Main paper / supplement | Script in `../app/` | Included files | Description |
 | --- | --- | --- | --- |
-| Table 1 | `simulation_table_1.py` | `table1_raw.csv`, `table1_summary.csv` | Centered-orthant and full-orthant-partition consistency tests |
-| Fig. 7(a) | `simulation_fig4_a.py` | `fig4a_raw.csv`, `fig4a_summary.csv` | $N=4$ isolated $\mathcal J$ term: direct Lauricella, 3D integration, and 1D reduction |
-| Fig. 7(b) | `simulation_fig4_b.py` | `fig4b_raw.csv`, `fig4b_summary.csv` | Paired 1D-versus-3D timing of the complete $N=4$ volume |
-| Fig. 8(a) | `simulation_fig5_a.py` | `fig5a_raw.csv`, `fig5a_summary.csv`, `fig5a_boxplot_long.csv` | Axis-aligned ellipsoid formula checked against randomized Sobol QMC |
-| Fig. 8(b) | `simulation_fig5_b.py` | `fig5b_raw.csv`, `fig5b_summary.csv`, `fig5b_plot.csv` | Defining-series Lauricella truncation near the convergence boundary |
-| Fig. 8(c) | `simulation_fig5_c.py` | `fig5c_raw.csv`, `fig5c_plot.csv`, `fig5c_diagnostics.csv` | Signed-subset cancellation near $\|\beta\|_2=1$ |
-| Fig. 9(a) | `simulation_fig6_a.py` | `fig6a_raw.csv`, `fig6a_summary.csv`, `fig6a_plot.csv` | Unreduced subset/Lauricella complexity versus displacement support |
-| Fig. 9(b) | `simulation_fig6_b.py` | `fig6b_raw.csv`, `fig6b_summary.csv`, `fig6b_plot.csv` | General representation versus support-first Hybrid route costs |
-| Fig. 10(a) | `simulation_fig7_a.py` | `fig7a_raw.csv`, `fig7a_summary.csv`, `fig7a_plot.csv` | Accuracy-matched Hybrid–Aono comparison for sparse support |
-| Fig. 10(b) | `simulation_fig7_b.py` | `fig7b_raw.csv`, `fig7b_summary.csv`, `fig7b_plot.csv` | Accuracy-matched Hybrid–Aono comparison for full/dense support |
+| Table 4 | `simulation_table_1.py` | `table1_raw.csv`, `table1_summary.csv` | 12 centered-orthant and 150 full-orthant-partition consistency tests (Sec. 9.2) |
+| Fig. 7(a), Figs. S1–S2 | `simulation_fig4_a.py` | `fig4a_raw.csv`, `fig4a_summary.csv` | $N=4$ isolated $\mathcal J$ term: direct Lauricella, 3D integration, and 1D reduction |
+| Fig. 7(b), Fig. S3 | `simulation_fig4_b.py` | `fig4b_raw.csv`, `fig4b_summary.csv` | Paired 1D-versus-3D timing of the complete $N=4$ volume |
+| Fig. 8(a–c) | `simulation_fig5_a.py` | `fig5a_raw.csv`, `fig5a_summary.csv`, `fig5a_boxplot_long.csv` | Axis-aligned ellipsoid formula checked against randomized Sobol QMC |
+| Fig. 8(d), Fig. S4 | `simulation_fig5_b.py` | `fig5b_raw.csv`, `fig5b_summary.csv`, `fig5b_plot.csv` | Defining-series Lauricella truncation near the convergence boundary and normalized stopping residual |
+| Fig. S5 | `simulation_fig5_c.py` | `fig5c_raw.csv`, `fig5c_plot.csv`, `fig5c_diagnostics.csv` | Signed-subset cancellation near $\lVert\beta\rVert_2=1$ |
+| Fig. 9(a,b) | `simulation_fig6_a.py` | `fig6a_raw.csv`, `fig6a_summary.csv`, `fig6a_plot.csv` | Unreduced subset/Lauricella complexity versus displacement support |
+| Fig. 9(c,d) | `simulation_fig6_b.py` | `fig6b_raw.csv`, `fig6b_summary.csv`, `fig6b_plot.csv` | General representation versus support-first Hybrid route costs |
+| Fig. 10(a), Fig. S6 | `simulation_fig7_a.py` | `fig7a_raw.csv`, `fig7a_summary.csv`, `fig7a_plot.csv` | Accuracy-matched Hybrid–Aono comparison for sparse support |
+| Fig. 10(b), Fig. S7 | `simulation_fig7_b.py` | `fig7b_raw.csv`, `fig7b_summary.csv`, `fig7b_plot.csv` | Accuracy-matched Hybrid–Aono comparison for full/dense support |
 | Fig. 11 | `simulation_fig8.py` | `fig8_raw.csv`, `fig8_summary.csv`, `fig8_plot.csv`, `fig8_plot_1e-6.csv`, `fig8_plot_1e-8.csv`, `fig8_plot_1e-10.csv`, `fig8_selection_1e-6.csv`, `fig8_selection_1e-8.csv`, `fig8_selection_1e-10.csv` | Method-selection maps at relative-error targets $10^{-6}$, $10^{-8}$, and $10^{-10}$ |
 | Supplementary Sec. S9 / Fig. S8 | `simulation_fig8_s9.py` | `fig8_s9_raw.csv`, `fig8_s9_summary.csv`, `fig8_s9_plot.csv`, `fig8_s9_origin_S1.csv`, `fig8_s9_origin_S2.csv`, `fig8_s9_origin_S3.csv` | Independent high-precision stability audit and Origin-oriented exports |
 | Fig. 12 | `simulation_fig9.py` | `fig9_jcs_min_digits_per_geometry.csv`, `fig9_jcs_precision_by_digits.csv`, `fig9_jcs_precision_by_radius.csv`, `fig9_jcs_precision_by_support.csv` | Symmetry-grouped precision recovery, by geometry, precision, radius, and support |
+
+Main-text Table 3 is the overview of experiments and reference/comparison protocols; it does not have a separate numerical dataset. Figs. 1–6 and 13 are explanatory geometry, route, or workflow illustrations. The four-dimensional one-dimensional reduction is derived in Appendix B of the final manuscript, even if older script comments refer to Appendix C.
 
 **Auxiliary workbook:** `plot8colorcode.xlsx` stores plotting/color-mapping support information. This workbook is not required by the documented Python entry points; inspect its sheets before interpreting or reusing it as numerical evidence.
 
@@ -46,10 +48,53 @@ It contains **46 CSV files** and **one auxiliary XLSX workbook** in the current 
 
 These row counts exclude CSV headers and describe the provided manuscript dataset version. The high-precision references and method-selection flags are numerical evidence, not general rigorous error certificates.
 
+### Final Fig. 11 plotting and coverage rules
+
+Use `fig8_plot.csv` or its target-specific subsets. Panels (a), (b), and (c) correspond to relative-error targets $10^{-6}$, $10^{-8}$, and $10^{-10}$, respectively. For each cell, the plotted quantity is the **base-10 logarithm of the median of the per-geometry speedups** $S_{\mathrm{Hybrid/Aono}}=t_{\mathrm{Aono}}/t_{\mathrm{Hybrid}}$, restricted to configurations with accepted original benchmark references and joint target attainment. It is not the median of the logarithmic speedups.
+
+Use `matched_median_log10_speedup` for the final color and numerical cell value whenever a matched median exists. In particular, `heatmap_log10_speedup` is NaN for reference-partial cells, even though `matched_median_log10_speedup` retains their conditional median. Do not discard those medians or substitute a zero value. The final figure marks the reference-partial cells with an asterisk. The supplied `plot8colorcode.xlsx` is an auxiliary plotting workbook, not a replacement for the numeric and classification fields in the CSV tables.
+
+| `selection_status` | Final display | Meaning |
+| --- | --- | --- |
+| `full_speedup` | Plain numeric value (Full) | All reference checks pass and all tested geometries are jointly target-reaching. |
+| `mixed_with_speedup` | Underlined numeric value (Mixed) | All reference checks pass, but only a subset of geometries is jointly target-reaching. |
+| `reference_partial` | Numeric value with asterisk | At least one original reference check fails; the displayed median uses the remaining jointly target-reaching geometries. This class takes precedence over partial matched coverage. |
+| `hybrid_only` | H1A0, no speedup value | All reference checks pass, and every tested geometry attains the target with Hybrid but not Aono. |
+
+Red and blue indicate positive and negative log-speedup, respectively; zero corresponds to equal runtime. Classification is based on `selection_status`, not solely on cell color, the older `hatch_flag` field, or `recommended_method`. There are 18 tested geometries per cell for $s=1$ and 36 for $s\geq2$. Across each target, eight geometries in seven cells fail the original reference checks and are excluded from timing. These are original benchmark classifications, not independent accuracy certificates.
+
+Supplementary Sec. S9 evaluates the stored numerical outputs against independent high-precision inverse-Laplace references. It does not rerun the original timing or parameter-selection experiments. Do not replace the original Fig. 11 timings with diagnostic data. Reassessed target attainment alone does not imply that a paired runtime exists.
+
+### Final Fig. S8 panel correspondence
+
+The independent-reference audit covers 5,814 geometries and 17,442 geometry–target records. Fig. S8 focuses on the subset $N=5,\ldots,18$, $3\leq s\leq N$, with radii $r=0.50,0.55,\ldots,0.90$. Panels (b) and (c) are restricted to negative-equal displacements.
+
+| Final panel | Archived file | Plotting fields / processing |
+| --- | --- | --- |
+| S8(a) | `fig8_s9_origin_S1.csv` | One pair of columns per displacement family: `*_D_canc` and `*_epsilon_Hybrid_rel_strict` (prefixes `equal`, `anis`, `mix`, `negative`). Plot strict-Hybrid relative discrepancy versus cancellation exposure. |
+| S8(b) | `fig8_s9_origin_S3.csv` | `r` and `n_fail_1e-6`, `n_fail_1e-8`, `n_fail_1e-10`. Divide each failure count by 133 to obtain the failure fraction (multiply by 100 for percent). |
+| S8(c) | `fig8_s9_origin_S2.csv` | `N`, `s`, `r_first_fail_1e-10`. Blank cells mean no sampled target failure, not a guaranteed safe continuous radius interval. |
+
+The `origin_S2` and `origin_S3` names are intentionally preserved after the final manuscript exchanged panels (b) and (c).
+
+### Final Fig. 12 panel correspondence and precision statistics
+
+The separate symmetry-grouped experiment uses 1,197 negative-equal geometries (133 dimension–support pairs at each of nine radii) and five tested working precisions: 16, 24, 32, 50, and 75 decimal digits. Its truncation budget is informed by the independent reference volume. The target shown in the figure is $10^{-10}$.
+
+| Final panel | Archived file | Plotting fields / processing |
+| --- | --- | --- |
+| 12(a) | `fig9_jcs_precision_by_radius.csv` | `r`, `digits`, `success_fraction_all_e10`; select 16, 24, and 32 digits. Invalid outputs are counted as failures in the denominator of 133 per radius. |
+| 12(b) | `fig9_jcs_precision_by_digits.csv` | `digits`, `median_same_mode_time_ratio_vs_d16`; use all five precisions, with 1,192 valid paired geometries. Do not divide the two `median_seconds` values to reconstruct this statistic. |
+| 12(c) | `fig9_jcs_min_digits_per_geometry.csv` | Filter `r=0.90`; use `N`, `support`, `minimum_tested_digits_e10` for the discrete precision classes and `log10_cancellation_condition` for the cell values $D_{\pm}$. |
+
+`fig9_jcs_precision_by_support.csv` provides additional aggregated results by dimension, support, and working precision. The cost ratio in panel (b) compares valid evaluations within the same grouped implementation, excluding independent reference construction; paired evaluations need not both meet the requested accuracy. The 16-digit grouped evaluator is not identical to the original float64 Hybrid evaluator. Minimum tested precision refers only to the five sampled precision settings, not a proven minimum.
+
+The four supplied `fig9_jcs_*` CSV files are aggregated or processed output tables, not the full 5,985 individual precision-evaluation records. They preserve the reported attainment counts and median paired runtime ratios, but do not permit independent reconstruction of every per-geometry timing statistic. Reproducing unarchived intermediate quantities requires the original experiment or a fresh run. High-precision error diagnostics are also limited by the independent reference's numerical accuracy and stored resolution.
+
 ## Reproducing the data
 
 1. From the repository root, install the Python dependencies listed in [`../requirements.txt`](../requirements.txt); Python 3.12 is recommended.
-2. Consult the `# Paper:` header and configurable settings in the corresponding `../app/simulation_*.py` file.
+2. Use the final figure correspondence above and consult the configurable settings in the corresponding `../app/simulation_*.py` file. Internal `# Paper:` references may use legacy numbering.
 3. Run the relevant script from the repository root; for example:
 
    ```powershell
@@ -85,4 +130,4 @@ Some full-scale benchmarks require significant computation and can use checkpoin
 
 ## Usage and citation
 
-These data support the accompanying manuscript and the code in this repository. When a permanent archive is available, cite the **version-specific archival DOI** for the release containing these CSV files and the corresponding manuscript. See [`../CITATION.cff`](../CITATION.cff) and the repository [`LICENSE`](../LICENSE). No DOI has been assigned in this README.
+These data support the accompanying manuscript and the code in this repository. Cite the **version-specific Zenodo DOI** for the software and dataset release used in the manuscript, together with the manuscript when appropriate. See the [GitHub releases](https://github.com/obliviousgarden/OrthantVolumeForTBAE202612/releases), [`../CITATION.cff`](../CITATION.cff), and the repository [`LICENSE`](../LICENSE). The v1.0.0 numerical datasets are retained in the v1.0.1 documentation revision; the new archival DOI should be recorded once the corresponding Zenodo version is published.
